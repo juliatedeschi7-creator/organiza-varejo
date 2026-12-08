@@ -8,6 +8,7 @@ import ExplorarPage from './pages/ExplorarPage'
 import CadastrarNegocioPage from './pages/CadastrarNegocioPage'
 import NegocioPage from './pages/NegocioPage'
 import ProdutosPage from './pages/ProdutosPage'
+import PedidosPage from './pages/PedidosPage'
 import CategoriasPage from './pages/CategoriasPage'
 import PaginaPublicaNegocioPage from './pages/PaginaPublicaNegocioPage'
 import EditarEmpresaPage from './pages/EditarEmpresaPage'
@@ -57,6 +58,7 @@ type Page =
   | 'cadastrar-negocio'
   | 'negocio'
   | 'produtos'
+  | 'pedidos'
   | 'categorias'
   | 'pagina-publica'
   | 'editar-empresa'
@@ -316,6 +318,7 @@ export default function App() {
         onAbrirVitrine={() => setPage('pagina-publica')}
         onAbrirProdutos={() => setPage('produtos')}
         onAbrirProdutosVitrine={() => setPage('produtos-vitrine')}
+        onAbrirPedidos={() => setPage('pedidos')}
         onAbrirCategorias={() => setPage('categorias')}
         onAbrirEditarEmpresa={() => setPage('editar-empresa')}
         onAbrirEditarEndereco={() => setPage('editar-endereco')}
@@ -333,14 +336,23 @@ export default function App() {
     )
   }
 
-if (page === 'produtos-vitrine') {
-  return (
-    <ProdutosVitrinePage
-      empresaId={empresaId}
-      onVoltar={() => setPage('negocio')}
-    />
-  )
-}
+  if (page === 'pedidos') {
+    return (
+      <PedidosPage
+        empresaId={empresaId}
+        onVoltar={() => setPage('negocio')}
+      />
+    )
+  }
+
+  if (page === 'produtos-vitrine') {
+    return (
+      <ProdutosVitrinePage
+        empresaId={empresaId}
+        onVoltar={() => setPage('negocio')}
+      />
+    )
+  }
 
   if (page === 'categorias') {
     return (
