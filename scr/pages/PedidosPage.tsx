@@ -41,6 +41,8 @@ interface Opcao {
   nome_opcao: string
   grupo_nome: string | null
   quantidade: number | string
+  preco_unitario: number | string
+  total: number | string
 }
 
 const statusLabels: Record<string, string> = {
@@ -189,7 +191,7 @@ export default function PedidosPage({ empresaId, onVoltar }: Props) {
       if (lista.length) {
         const { data: opcoesData, error: erroOpcoes } = await supabase
           .from('pedido_item_opcoes')
-          .select('id, pedido_item_id, nome_opcao, grupo_nome, quantidade')
+          .select('id, pedido_item_id, nome_opcao, grupo_nome, quantidade, preco_unitario, total')
           .in('pedido_item_id', lista.map((item) => item.id))
           .order('created_at', { ascending: true })
 
@@ -377,11 +379,16 @@ export default function PedidosPage({ empresaId, onVoltar }: Props) {
                   <div><strong>{item.quantidade} × {item.nome_produto}</strong><strong>{formatarMoeda(item.total)}</strong></div>
                   {item.descricao_variacao && <small>{item.descricao_variacao}</small>}
                   {opcoes.filter((opcao) => opcao.pedido_item_id === item.id).map((opcao) => (
-                    <small key={opcao.id}>
-                      {opcao.grupo_nome ? `${opcao.grupo_nome}: ` : ''}
-                      {opcao.nome_opcao}
-                      {Number(opcao.quantidade) > 1 ? ` × ${opcao.quantidade}` : ''}
-                    </small>
+                    <div className="pedido-opcao" key={opcao.id}>
+                      <small>
+                        {opcao.grupo_nome ? `${opcao.grupo_nome}: ` : ''}
+                        {opcao.nome_opcao}
+                        {` × ${opcao.quantidade}`}
+                      </small>
+                      <small className="pedido-opcao-valor">
+                        {formatarMoeda(opcao.total)}
+                      </small>
+                    </div>
                   ))}
                   {item.observacao && <small>Observação: {item.observacao}</small>}
                   <small>{formatarMoeda(item.preco_unitario)} por {item.unidade}</small>
@@ -465,6 +472,9 @@ export default function PedidosPage({ empresaId, onVoltar }: Props) {
         .pedido-modal-corpo h3{margin:19px 0 10px;font-size:14px}
         .pedido-item{padding:12px;margin-bottom:8px;border:1px solid #eee;border-radius:11px}
         .pedido-item>div{font-size:12px}
+        .pedido-item .pedido-opcao{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:5px}
+        .pedido-item .pedido-opcao small{margin-top:0}
+        .pedido-item .pedido-opcao-valor{flex-shrink:0;color:#555;font-weight:700;text-align:right}
         .pedido-item small{display:block;margin-top:5px;color:#888;font-size:11px;line-height:1.4}
         .pedido-observacao{padding:10px;border-radius:9px;background:#f7f7f5;font-size:12px;white-space:pre-wrap}
         .pedido-total{display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid #ddd;font-size:14px}
